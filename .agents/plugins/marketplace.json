@@ -1,0 +1,20 @@
+{
+  "name": "voodle",
+  "interface": {
+    "displayName": "Voodle"
+  },
+  "plugins": [
+    {
+      "name": "voodle",
+      "source": {
+        "source": "local",
+        "path": "./voodle-plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "voodle",
+  "description": "Voodle plugins for Claude Code.",
+  "owner": {
+    "name": "Voodle Studio",
+    "email": "info@voodle.studio",
+    "url": "https://voodle.studio"
+  },
+  "plugins": [
+    {
+      "name": "voodle",
+      "source": "./voodle-plugin",
+      "description": "Create narrated whiteboard explainer videos with Voodle, and check your videos and credits.",
+      "category": "productivity"
+    }
+  ]
+}

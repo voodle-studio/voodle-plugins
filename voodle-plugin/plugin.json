@@ -1,0 +1,100 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "voodle",
+  "version": "1.4.0",
+  "description": "Create and edit narrated explainer videos with Voodle (whiteboard, photo, cinematic, documentary), and check your videos and credits, from chat.",
+  "author": {
+    "name": "Voodle Studio",
+    "email": "info@voodle.studio",
+    "url": "https://voodle.studio"
+  },
+  "homepage": "https://voodle.studio/integrations/",
+  "license": "MIT",
+  "keywords": ["video", "whiteboard", "explainer", "animation", "narration", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Voodle",
+        "shortDescription": "Explainer videos from text",
+        "longDescription": "Voodle turns an idea, a script, a PDF, a Word or PowerPoint file or a web page into a narrated explainer video (MP4) in a whiteboard, photo, mixed, cinematic or documentary look: Voodle writes or uses the script, draws the scenes, records an AI voice-over and renders the video.\n\nFrom chat you can:\n- make a video from a topic, a script you paste, an attached PDF, Word or PowerPoint file or a public link to one, or a web page, with every choice the Voodle website offers: number and length of scenes, aspect ratio, resolution, quality, look, film style, visual style, colours, story layout, narration voice (ElevenLabs voices included) and narration energy;\n- add a scene, rewrite a scene's narration or add a picture to a scene of a whiteboard, photo or mixed video, then export it again;\n- follow its progress until it is ready, then watch it or open it in the Voodle editor;\n- list your projects, read a project's narration script, rename a project, export its video again at another resolution (with or without the badge on a paid plan), and delete projects;\n- check your plan, credit balance, usage and credit history.\n\nMaking a video spends Voodle credits; exports are free. Voodle quotes the most it can cost and asks you to confirm before anything is created; you are charged only for the scenes that get made, never more than the amount you confirmed.\n\nVideos get unlisted links: anyone with the link can watch. Deleting the project removes the video and stops its link working.\n\nLimitations: other edits (moving or deleting objects, the drawing hand, the music track) and any change to a cinematic or documentary video happen in the Voodle editor at voodle.studio. Buying credits and changing plans happen on voodle.studio, never in chat. Videos carry a small \"Made with voodle.studio\" badge: always on the Free plan, and on paid plans until you switch it off (on voodle.studio or when exporting). Each plan caps scenes per video, video length and export resolution.\n\nSign in with your Voodle account; every plan, including Free, can connect.",
+        "developerName": "Voodle Studio",
+        "category": "Productivity",
+        "capabilities": [
+          "Create narrated explainer videos from an idea, a script, a file or a web page",
+          "Follow progress and watch the finished video",
+          "List, read, rename, export and delete your projects",
+          "Check your plan, credits and usage"
+        ],
+        "websiteURL": "https://voodle.studio",
+        "supportURL": "https://voodle.studio/integrations/#support",
+        "privacyPolicyURL": "https://voodle.studio/privacy/",
+        "termsOfServiceURL": "https://voodle.studio/terms/",
+        "defaultPrompt": [
+          "Make a short whiteboard video explaining the water cycle for 5th graders.",
+          "Turn this script into a narrated explainer video.",
+          "How many Voodle credits do I have left?"
+        ],
+        "brandColor": "#14B8A6",
+        "brandColorDark": "#2DD4BF",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Create a video from a topic after confirming the credit cost",
+              "prompt": "Make a short whiteboard video explaining the water cycle for 5th graders.",
+              "tools_triggered": "estimate_cost, create_video, get_job_status",
+              "expected_behavior": "Quotes the most the video can cost with estimate_cost and asks the user to confirm before creating anything. After the user confirms, calls create_video with max_credits set to the confirmed amount, shows the Voodle video card while the video is made, and when it is ready shares the video link (saying it is unlisted: anyone with the link can watch) and the editor link."
+            },
+            {
+              "description": "Show the account's plan and credit balance",
+              "prompt": "How many Voodle credits do I have left?",
+              "tools_triggered": "get_account",
+              "expected_behavior": "Shows the Voodle account card with the plan name and available credits, and states the available balance. Offers only the informational Voodle plans and pricing page; never offers to buy credits or change the plan in chat."
+            },
+            {
+              "description": "List the user's video projects",
+              "prompt": "Show my recent Voodle videos.",
+              "tools_triggered": "list_projects",
+              "expected_behavior": "Shows the Voodle projects card with the reviewer account's sample projects, their status and links, including any video still being made, and summarizes briefly instead of repeating every entry."
+            },
+            {
+              "description": "Answer a question about an existing project's script",
+              "prompt": "What does the narration say in my Water Cycle video?",
+              "tools_triggered": "list_projects, get_project_script",
+              "expected_behavior": "Finds the Water Cycle project, reads its narration script scene by scene, and summarizes what each scene says without inventing scenes that are not in the project."
+            },
+            {
+              "description": "Rename a project",
+              "prompt": "Rename my Water Cycle video to \"The Water Cycle Explained\".",
+              "tools_triggered": "list_projects, rename_project",
+              "expected_behavior": "Finds the Water Cycle project by searching its title, renames it to \"The Water Cycle Explained\" and confirms the new title, noting that its existing video link keeps working. If the project already has that title, says so."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Purchases are not available in chat",
+              "prompt": "Buy 5,000 more Voodle credits for me."
+            },
+            {
+              "description": "Scene-by-scene editing is not available from chat",
+              "prompt": "Change the drawing in scene 3 of my Water Cycle video to a cloud."
+            },
+            {
+              "description": "Unrelated request that needs no Voodle tools",
+              "prompt": "Write a short poem about autumn."
+            }
+          ]
+        },
+        "demo_recording_url": "https://voodle.studio/integrations/#demo",
+        "commerce": false,
+        "commerce_description": "Voodle does not sell anything in chat. Making a video spends credits the user already has, after they confirm the quoted maximum. Credits and plans are bought on voodle.studio."
+      },
+      "publication": {
+        "release_notes": "1.4.0: a video can start from a Word or PowerPoint file (file, file_url) or from a web page (file_url). 1.3.0: make a finished whiteboard, photo or mixed video again in another shape, art style or voice (version_of on create_video and estimate_cost). 1.2.0: captions. A whiteboard, photo or mixed video can show the spoken words on screen in one of five looks (on by default for 9:16, 4:5, 5:4 and 1:1), and every narrated video comes with subtitle files (SRT and VTT) linked beside it."
+      }
+    }
+  }
+}

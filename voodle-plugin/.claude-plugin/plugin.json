@@ -1,0 +1,27 @@
+{
+  "name": "voodle",
+  "displayName": "Voodle",
+  "version": "1.4.0",
+  "description": "Create and edit narrated explainer videos with Voodle (whiteboard, photo, cinematic, documentary), and check your videos and credits, from Claude Code.",
+  "author": {
+    "name": "Voodle Studio",
+    "email": "info@voodle.studio",
+    "url": "https://voodle.studio"
+  },
+  "homepage": "https://voodle.studio/integrations/",
+  "documentationUrl": "https://voodle.studio/integrations/",
+  "repository": "https://github.com/voodle-studio/voodle-plugins",
+  "icon": "./assets/icon.png",
+  "privacyPolicyUrl": "https://voodle.studio/privacy/",
+  "termsOfServiceUrl": "https://voodle.studio/terms/",
+  "supportUrl": "https://voodle.studio/integrations/#support",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "whiteboard",
+    "explainer",
+    "animation",
+    "narration",
+    "mcp"
+  ]
+}
